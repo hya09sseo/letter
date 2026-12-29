@@ -42,6 +42,7 @@ button[aria-pressed=true]{background:var(--ink);color:#fff}
 .dark :focus-visible{outline-color:#fff}.dark .paper :focus-visible{outline-color:var(--ink)}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 aside section{margin-bottom:26px}
+#opn{margin-top:10px;background:none;color:inherit;border:2px solid;font-weight:600}#opn:hover{background:#ffffff40}
 #open button{border-radius:12px;text-align:left;font-weight:400;width:100%}
 .big{width:100%;min-height:64px;border-radius:14px;background:var(--red);color:#fff;font:400 25px/1.2 Jua,"Gothic A1",sans-serif}
 .big:hover{background:#b3142b}
@@ -72,7 +73,7 @@ dialog img{display:block;max-width:100%;max-height:56dvh;margin:0 auto 14px}
 <div class="ps" id="ps1"></div></div><p id="n"></p></div>
 <aside>
 <section id="kinds"><h2>어떤 편지인가요?</h2><div class="row" id="ks"></div></section>
-<div id="more"><section><h2>첫 문장 빌리기</h2><div class="row" id="open"></div></section>
+<div id="more"><section><h2>첫 문장 빌리기</h2><div class="row" id="open"></div><button id="opn">다른 문장 보기</button></section>
 <section><h2>비둘기의 참견</h2><div class="row"><button id="psn">다시 검토 받기</button><button id="pso" aria-pressed="false">참견 빼기</button></div></section>
 <svg id="pg" viewBox="-95 -130 210 134" aria-hidden="true"></svg>
 <button class="big" id="send">비둘기에게 맡기기</button></div>
@@ -84,7 +85,7 @@ dialog img{display:block;max-width:100%;max-height:56dvh;margin:0 auto 14px}
 <button id="scene" aria-label="편지 열기"></button>
 <div id="ask" hidden><p id="aq" aria-live="polite"></p><div class="row" id="ab"></div></div>
 <div id="got" hidden><div class="paper"><div class="stamp" id="st2"></div><div class="to"><span id="rto"></span></div><p class="lines" id="rb"></p><div class="from"><span id="rfr"></span></div></div>
-<article id="rep"><h2>편지 배달 경위서</h2><p id="r1"></p><p>제목: 편지 배달이 늦어진 사유에 관한 건</p><ol id="r2"></ol><p>위 내용은 사실과 다름이 거의 없음을 확인합니다.</p><p id="r3"></p><div class="sig">배달원 구구<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="none" stroke="#d8203a" stroke-width="4"/><path d="M30 46V30M30 34L17 20M30 34L43 20M30 34V13" stroke="#d8203a" stroke-width="6" stroke-linecap="round"/></svg></div></article></div>
+<article id="rep"><h2>편지 배달 경위서</h2><p id="r1"></p><p id="rt"></p><ol id="r2"></ol><p id="ry"></p><p id="r3"></p><div class="sig">배달원 구구<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="none" stroke="#d8203a" stroke-width="4"/><path d="M30 46V30M30 34L17 20M30 34L43 20M30 34V13" stroke="#d8203a" stroke-width="6" stroke-linecap="round"/></svg></div></article></div>
 <button id="reply" hidden>나도 편지 쓰기</button>
 </main>
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt">비둘기가 편지를 받았어요</h2><p id="dm" role="status"></p>
@@ -95,39 +96,52 @@ const $=i=>document.getElementById(i),pick=a=>a[Math.random()*a.length|0];
 const tag=t=>`<path d="${t}"/>`;
 // 종류: 이름, 바탕, 언덕, 바탕 위 글자, 우표 바탕, 우표 그림(0~100), 첫 문장들
 const K={
-birthday:['생일','#ff9dc0','#f26a9a','#2a0d1c','#ffe262',`<path d="M18 58h64v28H18Z" fill="#fff"/><path d="M18 58h64v10q-8 9-16 0-8 9-16 0-8 9-16 0-8 9-16 0Z" fill="#d8203a"/><path d="M34 40v18M50 36v22M66 40v18" stroke="#1c49c9" stroke-width="6"/><path d="M34 26q7 9 0 13-7-4 0-13ZM50 22q7 9 0 13-7-4 0-13ZM66 26q7 9 0 13-7-4 0-13Z" fill="#ff7a1c"/>`,['생일 축하해! 케이크는 네가 사는 거지?','태어나느라 고생 많았어. 그 뒤로도 쭉 잘하고 있어.','오늘은 네가 무슨 말을 해도 다 맞는 날이야.']],
-newyear:['새해','#e8412f','#b3241d','#ffffff','#ffd9c4',`<circle cx="50" cy="56" r="25" fill="#e0301e"/><path d="M50 12v12M20 26l9 9M80 26l-9 9M8 56h11M81 56h11" stroke="#e0301e" stroke-width="6" stroke-linecap="round"/><path d="M8 62q21-12 42 0t42 0v30H8Z" fill="#1c49c9"/><path d="M14 76q12-7 24 0t24 0 24 0" fill="none" stroke="#fff" stroke-width="4"/>`,['새해 복 많이 받아. 남으면 나도 좀 줘.','작년에도 살아남느라 수고했어. 올해도 같이 버티자.','올해 목표는 작년 목표를 다시 쓰는 거야. 너는?']],
-thanks:['고마워','#ffd02e','#f0a400','#2a0d1c','#d9f2ff',`<path d="M50 54v38M50 80q-20 0-22-16 18 0 22 16" stroke="#1f8a4c" stroke-width="6" fill="#1f8a4c"/><g fill="#ff5f8f"><circle cx="50" cy="22" r="13"/><circle cx="69" cy="36" r="13"/><circle cx="62" cy="57" r="13"/><circle cx="38" cy="57" r="13"/><circle cx="31" cy="36" r="13"/></g><circle cx="50" cy="41" r="11" fill="#ffd02e"/>`,['고마워. 말로 하면 쑥스러워서 비둘기 시켰어.','그때 도와준 거 아직도 기억해. 이자는 못 줘.','네 덕분에 살았어. 과장 조금 보태서.']],
-sorry:['미안해','#a5d65a','#6ea82c','#1c2a0d','#fff3c9',`<path d="M50 34C34 20 14 32 16 56c2 24 20 38 34 30 14 8 32-6 34-30 2-24-18-36-34-22Z" fill="#d8203a"/><path d="M70 32c14 6 16 20 14 30-3 20-16 30-28 27 20-10 24-36 14-57Z" fill="#a90d20"/><path d="M50 36q-2-14 6-24" stroke="#6b3a1c" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M56 22q16-14 28-4-12 14-28 4Z" fill="#1f8a4c"/><path d="M28 46q3-7 9-8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>`,['미안해. 우표에 사과도 붙였어.','내가 잘못했어. 비둘기도 그렇게 생각한대.','생각해 보니까 내가 심했어. 생각하는 데 좀 오래 걸렸어.']],
-miss:['보고 싶어','#2b2a72','#17164a','#ffffff','#17164a',`<path d="M60 14a38 38 0 1 0 26 58A34 34 0 0 1 60 14Z" fill="#ffe08a"/><circle cx="74" cy="30" r="3.5" fill="#fff"/><circle cx="86" cy="50" r="2.5" fill="#fff"/><circle cx="20" cy="18" r="2.5" fill="#fff"/><path d="M36 54q5 6 11 1" stroke="#a8741a" stroke-width="4" fill="none" stroke-linecap="round"/>`,['보고 싶어. 별일은 없고 그냥 그렇다고.','너 없으니까 메뉴를 나 혼자 골라야 해.','잘 지내? 나는 네 생각하면서 라면 먹었어.']],
-cheer:['응원해','#ff8a2b','#d95d00','#2a0d1c','#fff',`<path d="M20 42h20l36-22v56L40 58H20Z" fill="#1c49c9"/><path d="M40 42l36-22v56L40 58Z" fill="#3f74ff"/><path d="M26 58h14l5 26H31Z" fill="#12309a"/><path d="M84 34l8-6M86 48h9M84 62l8 6" stroke="#d8203a" stroke-width="5" stroke-linecap="round"/>`,['너라면 할 수 있어. 안 되면 밥 사 줄게.','잘하고 있어. 안 보이지만 잘하고 있을 거야.','떨리면 비둘기를 생각해. 걔는 아무 생각이 없어.']],
-just:['그냥','#7fd0f5','#3f9fd0','#0d1c2a','#fff3c9',`<path d="M26 74a17 17 0 0 1 2-34 24 24 0 0 1 45-3 19 19 0 0 1 3 37Z" fill="#7fd0f5"/><circle cx="42" cy="54" r="3.5" fill="#0d1c2a"/><circle cx="60" cy="54" r="3.5" fill="#0d1c2a"/><path d="M47 63h8" stroke="#0d1c2a" stroke-width="4" stroke-linecap="round"/>`,['그냥 써 봤어. 용건은 없어.','뭐 해? 답장은 비둘기 편에 부탁해.','심심해서 편지를 썼어. 너도 심심해져라.']]};
+birthday:['생일','#ff9dc0','#f26a9a','#2a0d1c','#ffe262',`<path d="M18 58h64v28H18Z" fill="#fff"/><path d="M18 58h64v10q-8 9-16 0-8 9-16 0-8 9-16 0-8 9-16 0Z" fill="#d8203a"/><path d="M34 40v18M50 36v22M66 40v18" stroke="#1c49c9" stroke-width="6"/><path d="M34 26q7 9 0 13-7-4 0-13ZM50 22q7 9 0 13-7-4 0-13ZM66 26q7 9 0 13-7-4 0-13Z" fill="#ff7a1c"/>`,['생일 축하해! 케이크는 네가 사는 거지?','태어나느라 고생 많았어. 그 뒤로도 쭉 잘하고 있어.','오늘은 네가 무슨 말을 해도 다 맞는 날이야.','생일 축하해. 나이는 비밀로 해 줄게. 비둘기가 이미 봤지만.','축하해! 선물은 이 편지야. 실망한 표정 여기까지 보여.','오늘 하루는 설거지 안 해도 돼. 내일 두 배로 하면 되니까.','생일 축하해. 초는 네가 끄고 케이크는 내가 끌게.','네가 태어난 날이라 달력이 좀 거만해 보여.','생일 축하해. 까먹었다가 방금 생각난 거 절대 아니야.']],
+newyear:['새해','#e8412f','#b3241d','#ffffff','#ffd9c4',`<circle cx="50" cy="56" r="25" fill="#e0301e"/><path d="M50 12v12M20 26l9 9M80 26l-9 9M8 56h11M81 56h11" stroke="#e0301e" stroke-width="6" stroke-linecap="round"/><path d="M8 62q21-12 42 0t42 0v30H8Z" fill="#1c49c9"/><path d="M14 76q12-7 24 0t24 0 24 0" fill="none" stroke="#fff" stroke-width="4"/>`,['새해 복 많이 받아. 남으면 나도 좀 줘.','작년에도 살아남느라 수고했어. 올해도 같이 버티자.','올해 목표는 작년 목표를 다시 쓰는 거야. 너는?','새해 복 많이 받아. 반품은 안 받아.','올해는 일찍 일어날 거야. 이 편지는 오후 두 시에 쓰고 있어.','새해야! 헬스장은 이번에도 1월까지만 다닐게.','떡국 두 그릇 먹으면 두 살 먹는 거야? 나는 이미 네 살 먹었어.','올해도 잘 부탁해. 작년 부탁도 아직 안 끝났어.','새해 첫 편지야. 앞으로 364일은 쉴게.']],
+thanks:['고마워','#ffd02e','#f0a400','#2a0d1c','#d9f2ff',`<path d="M50 54v38M50 80q-20 0-22-16 18 0 22 16" stroke="#1f8a4c" stroke-width="6" fill="#1f8a4c"/><g fill="#ff5f8f"><circle cx="50" cy="22" r="13"/><circle cx="69" cy="36" r="13"/><circle cx="62" cy="57" r="13"/><circle cx="38" cy="57" r="13"/><circle cx="31" cy="36" r="13"/></g><circle cx="50" cy="41" r="11" fill="#ffd02e"/>`,['고마워. 말로 하면 쑥스러워서 비둘기 시켰어.','그때 도와준 거 아직도 기억해. 이자는 못 줘.','네 덕분에 살았어. 과장 조금 보태서.','고마워. 은혜는 꼭 갚을게. 날짜는 안 정했어.','네가 최고야. 후보는 너 하나였지만 치열했어.','고마운 마음을 담았는데 봉투가 작아서 조금 흘렸어.','고마워. 다음 생에는 내가 네 우산으로 태어날게.','덕분에 잘 해결됐어. 물론 내가 다 한 척했어.','고마워. 절을 하려다가 허리가 아파서 편지로 해.']],
+sorry:['미안해','#a5d65a','#6ea82c','#1c2a0d','#fff3c9',`<path d="M50 34C34 20 14 32 16 56c2 24 20 38 34 30 14 8 32-6 34-30 2-24-18-36-34-22Z" fill="#d8203a"/><path d="M70 32c14 6 16 20 14 30-3 20-16 30-28 27 20-10 24-36 14-57Z" fill="#a90d20"/><path d="M50 36q-2-14 6-24" stroke="#6b3a1c" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M56 22q16-14 28-4-12 14-28 4Z" fill="#1f8a4c"/><path d="M28 46q3-7 9-8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>`,['미안해. 우표에 사과도 붙였어.','내가 잘못했어. 비둘기도 그렇게 생각한대.','생각해 보니까 내가 심했어. 생각하는 데 좀 오래 걸렸어.','미안해. 변명을 열 개 준비했는데 다 별로라서 그냥 사과할게.','그때는 내가 배가 고팠어. 지금은 배부르고 미안해.','미안해. 벽 보고 반성했는데 벽도 고개를 젓더라.','용서해 줘. 안 되면 반만이라도 해 줘.','내가 미안해. 이 문장 쓰는 데 물 세 잔 마셨어.','미안해. 화 풀릴 때까지 네 말에 다 맞다고 할게. 사흘 한정이야.']],
+miss:['보고 싶어','#2b2a72','#17164a','#ffffff','#17164a',`<path d="M60 14a38 38 0 1 0 26 58A34 34 0 0 1 60 14Z" fill="#ffe08a"/><circle cx="74" cy="30" r="3.5" fill="#fff"/><circle cx="86" cy="50" r="2.5" fill="#fff"/><circle cx="20" cy="18" r="2.5" fill="#fff"/><path d="M36 54q5 6 11 1" stroke="#a8741a" stroke-width="4" fill="none" stroke-linecap="round"/>`,['보고 싶어. 별일은 없고 그냥 그렇다고.','너 없으니까 메뉴를 나 혼자 골라야 해.','잘 지내? 나는 네 생각하면서 라면 먹었어.','보고 싶어서 사진을 봤는데 네가 눈을 감고 있더라.','너 요즘 뭐 해? 나는 네가 뭐 하나 궁금해하는 중이야.','보고 싶어. 근데 우리 집까지 오면 청소해야 하니까 밖에서 보자.','네가 없으니까 내 농담에 웃어 주는 사람이 없어. 원래도 없었지만.','길에서 너 닮은 사람을 봤어. 자세히 보니 우체통이었어.','보고 싶어. 빌려 간 우산도 보고 싶어.']],
+cheer:['응원해','#ff8a2b','#d95d00','#2a0d1c','#fff',`<path d="M20 42h20l36-22v56L40 58H20Z" fill="#1c49c9"/><path d="M40 42l36-22v56L40 58Z" fill="#3f74ff"/><path d="M26 58h14l5 26H31Z" fill="#12309a"/><path d="M84 34l8-6M86 48h9M84 62l8 6" stroke="#d8203a" stroke-width="5" stroke-linecap="round"/>`,['너라면 할 수 있어. 안 되면 밥 사 줄게.','잘하고 있어. 안 보이지만 잘하고 있을 거야.','떨리면 비둘기를 생각해. 걔는 아무 생각이 없어.','힘내! 힘이 안 나면 일단 간식부터 내.','너는 잘할 거야. 근거는 없는데 확신은 있어.','응원해. 소리는 못 지르고 속으로 되게 크게 했어.','넘어져도 괜찮아. 누운 김에 좀 쉬어.','파이팅! 느낌표 하나 더 넣을까 하다가 부담될까 봐 뺐어.','잘될 거야. 안 되면 처음부터 그럴 계획이었다고 하자.']],
+just:['그냥','#7fd0f5','#3f9fd0','#0d1c2a','#fff3c9',`<path d="M26 74a17 17 0 0 1 2-34 24 24 0 0 1 45-3 19 19 0 0 1 3 37Z" fill="#7fd0f5"/><circle cx="42" cy="54" r="3.5" fill="#0d1c2a"/><circle cx="60" cy="54" r="3.5" fill="#0d1c2a"/><path d="M47 63h8" stroke="#0d1c2a" stroke-width="4" stroke-linecap="round"/>`,['그냥 써 봤어. 용건은 없어.','뭐 해? 답장은 비둘기 편에 부탁해.','심심해서 편지를 썼어. 너도 심심해져라.','할 말이 있었는데 쓰다가 까먹었어. 중요한 건 아니었나 봐.','오늘 양말을 짝짝이로 신었어. 너한테만 말하는 거야.','이 편지에는 아무 내용이 없어. 끝까지 읽어 줘서 고마워.','지금 냉장고를 세 번째 열어 봤어. 달라진 건 없어.','우표가 예뻐서 보냈어. 글은 덤이야.','너한테 편지 쓰느라 할 일을 미뤘어. 고마워.']]};
 // 비둘기의 참견: 문장에 낱말이 있으면 그 문장 뒤에 붙음
 const N=[
-[/미안|잘못|사과|죄송/,['조사 결과 말한 것보다 덜 미안해함. 식빵 동봉 시 재심사 가능.','사과의 당도 11브릭스. 진심으로 인정함.']],
-[/비둘기/,['본인 언급 확인. 사전 동의 없었음.','초상권 사용료는 옥수수 세 알로 갈음함.']],
-[/사 ?(줄|갈|올)|쏠게|살게|갚|이자/,['구두 약속도 약속임. 비둘기 셋이 들었음.','녹취 완료. 도망가도 하늘에서 다 보임.']],
-[/먹|밥|케이크|치킨|라면|푸딩|과자|빵|커피|고기|메뉴|떡/,['음식 언급 확인. 배달원 몫이 누락되었음.','이 대목에서 배달원의 배에서 소리가 났음. 편지와 무관함.']],
-[/사랑|좋아/,['작성 당시 심장 박동 측정함. 이륙 직전 비둘기와 동일.','얼굴이 붉어진 것을 목격함. 본인은 더워서라고 진술.']],
-[/보고 ?싶|그리|생각/,['그리움의 무게 41그램. 규정 초과로 날개를 더 저었음.','생각한 시간은 총 9초로 확인됨. 비둘기 기준으로는 긴 편.']],
-[/고마|고맙|감사|덕분/,['감사 1건 정식 접수됨. 환불 불가.','고마움의 근거 서류를 요청했으나 "아 몰라"라고 답변함.']],
-[/생일|축하|태어/,['축하의 크기를 재 보니 가로 3미터였음. 접어서 왔음.','태어난 사실을 대장에서 확인함. 축하 요건 충족.']],
-[/새해|올해|작년|목표|복 /,['작년 목표와 글자까지 일치함. 재활용으로 분류.','복의 수량이 기재되지 않음. 일단 한 봉지로 처리.']],
-[/할 수 있|잘하|잘할|힘내|파이팅|화이팅|응원|떨리/,['근거를 요청했으나 "그냥 느낌"이라고 답변함.','응원 소리가 커서 참새 두 마리가 이사를 갔음.']],
-[/ㅋ|ㅎㅎ/,['ㅋ의 개수를 확인함. 실제로는 웃지 않았음.','작성 당시 무표정이었음을 창문으로 확인함.']],
-[/ㅠ|ㅜ|눈물|울었|슬[프퍼]/,['눈물 자국을 검사한 결과 보리차로 판명됨.','휴지 사용량 0장. 눈물은 비유로 처리함.']],
-[/내일|다음|나중|언제|조만간/,['정확한 날짜를 물었으나 시선을 피함.','"나중"은 비둘기 달력에 없는 날짜임.']],
-[/진짜|정말|너무|완전|제일/,['과장이 의심되어 저울에 달아 보니 절반이었음.','강조를 위해 책상을 쳤음. 본인 손만 아팠음.']]];
-const G=['맞춤법은 맞으나 마음이 조금 삐뚤어짐.','세 번 읽었으나 이해한 척하고 넘어감.','작성자가 이 대목에서 7분간 멍하니 있었음.','이 문장을 읽다가 깃털이 하나 빠졌음. 청구 예정.'];
-const D=['편지를 받은 즉시 출발하였습니다. 낮잠 두 시간은 준비 과정에 포함됩니다.','신호등이 빨간불이어서 멈추었습니다. 하늘에 있었지만 준법정신 때문입니다.','공원에서 할머니 한 분을 만나 업무 협의를 하였습니다. 안건은 옥수수였습니다.','까치와 길을 두고 시비가 붙었습니다. 말로 이겼으나 몸으로는 졌습니다.','전깃줄에서 잠시 쉬었습니다. 잠시는 해가 두 번 지는 동안을 말합니다.','고양이를 만나 작전상 후퇴하였습니다. 후퇴 거리는 4킬로미터입니다.','주소를 잃어버려 창문마다 들여다보았습니다. 여러분의 저녁 메뉴를 다 알게 되었습니다.','걸어서 왔습니다. 날 수 있다는 사실을 도착 후에 기억하였습니다.','편지를 떨어뜨렸으나 3초 안에 주웠으므로 깨끗합니다.'];
-const X=['식빵 부스러기 1점(먹음).','깃털 1점. 돌려주시기 바랍니다.','까치의 사과문(위조).','옥수수 영수증 1부.'];
+[/미안|잘못|사과|죄송/,['조사 결과 말한 것보다 덜 미안해함. 식빵 동봉 시 재심사 가능.','사과의 당도 11브릭스. 진심으로 인정함.','사과문 3회 연습한 흔적 발견. 1회차는 변명이었음.','미안함의 유통기한을 확인하였으나 표기되지 않음.','고개를 숙인 각도 12도. 규정은 45도임.','반성 중 간식 섭취 사실이 적발됨.']],
+[/비둘기/,['본인 언급 확인. 사전 동의 없었음.','초상권 사용료는 옥수수 세 알로 갈음함.','비둘기를 언급하면 배달이 빨라지는 것은 사실임.','표현이 다소 모호하여 칭찬으로 접수함.','해당 비둘기는 현재 언론 대응 중임.']],
+[/사 ?(줄|갈|올)|쏠게|살게|갚|이자/,['구두 약속도 약속임. 비둘기 셋이 들었음.','녹취 완료. 도망가도 하늘에서 다 보임.','지급 능력을 조회한 결과 동전 세 개와 단추 하나였음.','약속 이행일까지 창틀에서 대기하겠음.','영수증은 비둘기 앞으로 발행 바람.']],
+[/먹|밥|케이크|치킨|라면|푸딩|과자|빵|커피|고기|메뉴|떡/,['음식 언급 확인. 배달원 몫이 누락되었음.','이 대목에서 배달원의 배에서 소리가 났음. 편지와 무관함.','냄새로 사실 여부를 확인하려 했으나 이미 다 먹은 뒤였음.','칼로리 미기재. 독자의 알 권리를 침해함.','부스러기 발생 시 연락 바람. 24시간 대기 중.','이 문장만 네 번 읽었음. 업무상 필요한 일이었음.']],
+[/사랑|좋아/,['작성 당시 심장 박동 측정함. 이륙 직전 비둘기와 동일.','얼굴이 붉어진 것을 목격함. 본인은 더워서라고 진술.','이 부분을 큰 소리로 읽었다가 비둘기 전원이 자리를 피했음.','애정 함량 78퍼센트. 나머지는 물로 추정됨.','해당 감정은 국제 규격을 초과하여 특대 봉투에 담음.']],
+[/보고 ?싶|그리|생각/,['그리움의 무게 41그램. 규정 초과로 날개를 더 저었음.','생각한 시간은 총 9초로 확인됨. 비둘기 기준으로는 긴 편.','그리움이 새어 나와 봉투를 테이프로 두 번 감았음.','생각하는 동안 입이 벌어져 있었음. 목격자 있음.','보고 싶으면 가면 된다는 의견을 냈으나 묵살됨.']],
+[/고마|고맙|감사|덕분/,['감사 1건 정식 접수됨. 환불 불가.','고마움의 근거 서류를 요청했으나 "아 몰라"라고 답변함.','감사의 깊이를 재려다 자가 짧아 포기함.','고개 숙여 인사하는 모습을 확인함. 떨어진 동전을 줍는 중이었음.','비둘기에게는 고맙다는 말이 없었음. 기록해 둠.']],
+[/생일|축하|태어/,['축하의 크기를 재 보니 가로 3미터였음. 접어서 왔음.','태어난 사실을 대장에서 확인함. 축하 요건 충족.','축하 인원 1명으로 집계됨. 비둘기 포함 시 1.5명.','박수 소리를 측정하려 했으나 치지 않았음.','태어날 당시의 비둘기는 현재 은퇴하여 연락 불가.','폭죽은 반입 금지 품목이라 입으로 "펑" 하겠음. 펑.']],
+[/새해|올해|작년|목표|복 /,['작년 목표와 글자까지 일치함. 재활용으로 분류.','복의 수량이 기재되지 않음. 일단 한 봉지로 처리.','해당 결심의 평균 수명은 사흘로 조사됨.','새해가 온 것은 작성자의 공이 아님을 밝혀 둠.','복 배송은 별도 접수 바람. 본 비둘기는 편지 전문임.','목표 옆에 작게 "아마도"라고 적힌 것을 발견함.']],
+[/할 수 있|잘하|잘할|힘내|파이팅|화이팅|응원|떨리/,['근거를 요청했으나 "그냥 느낌"이라고 답변함.','응원 소리가 커서 참새 두 마리가 이사를 갔음.','응원 도중 하품을 1회 하였음.','본 비둘기도 한때 응원받고 날다가 유리창에 부딪힌 바 있음.','성공 확률을 계산하던 비둘기가 잠들어 결과는 미상임.','힘의 배송은 무게 제한으로 반만 가져왔음.']],
+[/ㅋ|ㅎㅎ/,['ㅋ의 개수를 확인함. 실제로는 웃지 않았음.','작성 당시 무표정이었음을 창문으로 확인함.','웃음의 진위를 감정한 결과 콧바람 1회로 판정됨.','해당 자음은 배달 중 세 개가 떨어져 나갔음.','같이 웃으려 했으나 이해하는 데 이틀이 걸림.']],
+[/ㅠ|ㅜ|눈물|울었|슬[프퍼]/,['눈물 자국을 검사한 결과 보리차로 판명됨.','휴지 사용량 0장. 눈물은 비유로 처리함.','눈물이 아니라 양파였다는 제보가 있음.','습기로 날개가 젖음. 세탁비는 나중에 논의함.','위로하려 했으나 할 줄 아는 말이 "구구"뿐이었음.']],
+[/내일|다음|나중|언제|조만간/,['정확한 날짜를 물었으나 시선을 피함.','"나중"은 비둘기 달력에 없는 날짜임.','지난번에도 같은 말을 한 기록이 있음.','달력에 표시했는지 물었더니 달력이 없다고 함.','해당 날짜에 비가 올 예정임. 핑계로 쓰지 말 것.']],
+[/진짜|정말|너무|완전|제일/,['과장이 의심되어 저울에 달아 보니 절반이었음.','강조를 위해 책상을 쳤음. 본인 손만 아팠음.','"정말"의 사용 허가증이 확인되지 않음.','거짓말 탐지기를 썼으나 비둘기용이라 옥수수에만 반응함.','같은 표현을 어제 붕어빵에게도 사용한 것으로 드러남.']],
+[/선물|돈|용돈|지갑/,['선물의 존재를 확인할 수 없음. 말만 도착함.','지갑을 흔들어 보았으나 소리가 나지 않았음.','가격표를 떼지 않은 정황이 있음.','반짝이는 물건이면 까치가 가져갔을 수 있음.']],
+[/자[고는다]|잠|졸[려리]|피곤|일어나|늦/,['작성 중 두 번 졸았음. 글씨가 미끄러진 자국 있음.','베개 자국이 선명하여 진술의 신빙성이 낮음.','비둘기는 새벽 다섯 시에 일어남. 자랑임.','"5분만 더"라는 음성을 창밖에서 청취함.']],
+[/학교|시험|공부|숙제|회사|출근|퇴근|일하/,['책을 편 시간보다 책상을 닦은 시간이 길었음.','본 비둘기도 출근이 싫음. 이 점은 깊이 공감함.','해당 장소 옥상에 지인이 근무 중이라 소문이 빠름.','의욕이 측정되지 않음. 기계 고장은 아님.']],
+[/친구|우리|너랑|같이|함께/,['두 사람의 우정을 저울에 올렸으나 자꾸 웃어서 측정 불가.','"같이"의 범위에 비둘기가 포함되는지 회신 바람.','관계를 증명할 서류로 흐릿한 사진 한 장이 제출됨.','둘 중 누가 더 이상한지는 끝내 결론 나지 않음.']],
+[/집|방|청소|냉장고|양말|이불/,['방 안을 살핀 결과 바닥이 보이지 않았음.','청소했다는 주장은 침대 밑에서 반박됨.','양말 한 짝의 행방은 본 비둘기도 모름. 진짜임.','창문을 열어 두면 추가 조사가 가능함.']],
+[/춥|추워|덥|더워|날씨|비가|눈이|겨울|여름/,['날씨 이야기는 할 말이 없을 때 쓰는 수법으로 파악됨.','현장 기온 확인함. 깃털이 있어서 잘 모르겠음.','우산을 권했으나 날개로는 들 수 없음을 깨달음.']],
+[/용서|화[나났내풀]|싸[우웠]|삐[지졌]/,['화해 조건으로 치킨이 거론되었음. 비둘기는 이 조건에 반대함.','다툼의 원인을 조사하던 중 양쪽 다 까먹은 것으로 드러남.','삐짐 지수 6.2. 입이 3센티미터 나와 있음.']],
+[/안녕|잘 지내|오랜만|뭐 해|뭐해/,['안부를 묻고 정작 본인 안부는 숨김. 수상함.','오랜만인 이유를 물었더니 "바빴다"고 함. 누워 있었음.','인사는 확인되었으나 손은 흔들지 않았음.']]];
+const G=['맞춤법은 맞으나 마음이 조금 삐뚤어짐.','세 번 읽었으나 이해한 척하고 넘어감.','작성자가 이 대목에서 7분간 멍하니 있었음.','이 문장을 읽다가 깃털이 하나 빠졌음. 청구 예정.','중요한 문장으로 보여 밑줄을 그으려다 발톱 자국만 남김.','이 문장은 비둘기 회의에서 찬성 3, 반대 2, 졸음 4로 통과됨.','띄어쓰기 사이에서 망설임 두 개를 발견함.','작성자가 쓰고 나서 혼자 만족해하는 표정을 지었음.','원문은 더 길었으나 배달 중 일부를 까먹었음. 요약하면 이러함.','사실 여부를 확인하러 갔다가 간식만 먹고 돌아왔음.','읽는 이의 이해를 돕기 위해 설명하자면, 저도 모르겠음.','글씨는 단정하나 자세가 매우 구부정했음.','이 대목에 배경 음악이 필요하다고 판단하여 구구 하였음.','문장이 끝난 뒤 한숨 1회. 의미는 조사 중임.'];
+const T=['편지 배달이 늦어진 사유에 관한 건','편지가 약간 구겨진 경위에 관한 건','봉투에 남은 발자국의 주인에 관한 건','배달 중 발생한 옥수수 사건에 관한 건','편지에서 과자 냄새가 나는 이유에 관한 건','배달원의 자세가 거만했다는 신고에 관한 건'];
+const Y=['위 내용은 사실과 다름이 거의 없음을 확인합니다.','위 내용이 거짓일 경우 옥수수를 하루 끊겠습니다. 반나절로 하겠습니다.','본 경위서는 비둘기 두 마리의 만장일치로 작성되었습니다.','다시는 이런 일이 없도록 노력하는 척하겠습니다.','목격한 참새가 있으나 진술이 "짹"뿐이라 생략합니다.','책임을 통감하며, 책임은 까치에게 묻겠습니다.'];
+const D0=['편지를 받은 즉시 출발하였습니다. 낮잠 두 시간은 준비 과정에 포함됩니다.','힘차게 이륙하였습니다. 편지는 두고 왔습니다. 다시 이륙하였습니다.','새벽 다섯 시에 출발하였습니다. 도착 시각은 묻지 않으셨으면 합니다.','출발 전 안전 점검을 하였습니다. 날개 두 개, 이상 없음. 머리 한 개, 비어 있음.','다른 비둘기들과 가위바위보로 배달원을 정했습니다. 모두 보를 내어 오래 걸렸습니다.','출발 신호를 기다렸습니다. 신호를 줄 사람이 없다는 것을 저녁에 알았습니다.'];
+const D=['신호등이 빨간불이어서 멈추었습니다. 하늘에 있었지만 준법정신 때문입니다.','공원에서 할머니 한 분을 만나 업무 협의를 하였습니다. 안건은 옥수수였습니다.','까치와 길을 두고 시비가 붙었습니다. 말로 이겼으나 몸으로는 졌습니다.','전깃줄에서 잠시 쉬었습니다. 잠시는 해가 두 번 지는 동안을 말합니다.','고양이를 만나 작전상 후퇴하였습니다. 후퇴 거리는 4킬로미터입니다.','주소를 잃어버려 창문마다 들여다보았습니다. 여러분의 저녁 메뉴를 다 알게 되었습니다.','걸어서 왔습니다. 날 수 있다는 사실을 도착 후에 기억하였습니다.','편지를 떨어뜨렸으나 3초 안에 주웠으므로 깨끗합니다.','버스를 탔습니다. 요금은 눈빛으로 냈습니다.','바람이 뒤에서 불어 빨리 갔습니다. 방향은 반대였습니다.','참새 떼에게 길을 물었더니 열두 마리가 모두 다르게 알려 주었습니다.','동상 위에서 방향을 확인하였습니다. 확인에 세 시간이 걸렸습니다.','분수대에서 목욕을 하였습니다. 단정한 용모는 배달의 기본입니다.','유리창에 비친 비둘기가 길을 비켜 주지 않아 오래 대치하였습니다. 상대도 완강했습니다.','붕어빵 가게 앞에서 정보를 수집하였습니다. 정보는 팥이었습니다.','엘리베이터를 기다렸습니다. 버튼을 누를 수 없다는 사실은 나중에 알았습니다.','구름이 막혀서 우회하였습니다. 평소에도 막히는 구간입니다.','옆 동네 비둘기의 결혼식에 참석하였습니다. 식사만 했습니다.','편지를 다른 집에 배달했다가 정중히 회수하였습니다. 그 집도 감동했다고 합니다.','낙엽을 편지로 착각하여 30분간 운반하였습니다. 낙엽은 무사합니다.','아이가 쫓아와서 뛰었습니다. 나는 방법이 순간 생각나지 않았습니다.','중간에 업무를 다른 비둘기에게 맡기려 했으나 그 비둘기도 저에게 맡겼습니다.','허수아비에게 40분간 인사하였습니다. 과묵한 분이었습니다.','편의점 자동문이 저를 인식하지 못해 자존심이 상했습니다. 회복에 한 시간이 걸렸습니다.','연에게 추월당하였습니다. 이 항목은 빼 주시면 감사하겠습니다.'];
+const X=['식빵 부스러기 1점(먹음).','깃털 1점. 돌려주시기 바랍니다.','까치의 사과문(위조).','옥수수 영수증 1부.','현장 약도 1부(발로 그림).','참새 진술서 12부(모두 "짹").','반성문 1부. 절반은 낙서임.','비둘기 증명사진 1매. 눈을 감았음.','낙엽 1장. 편지 아님.'];
 const cutS=t=>t.match(/[^.!?~\n]+[.!?~]*[ ]*|\n|[.!?~]+/g)||[];
 // 편지를 [문장, 참견] 조각으로 나눔
-function parts(d){const o=cutS(d.b).map(t=>[t,'']);if(!d.m)return o;const u=new Set;let n=0;
- for(const p of o){if(n>=4)break;if(!p[0].trim())continue;const i=N.findIndex((x,i)=>!u.has(i)&&x[0].test(p[0]));if(i>=0){u.add(i);p[1]=N[i][1][(d.r+i)%2];n++}}
- if(!n){const p=o.filter(p=>p[0].trim().length>1).pop();if(p)p[1]=G[d.r%G.length]}return o}
+function parts(d){const o=cutS(d.b).map(t=>[t,'']);if(!d.m)return o;const u=new Set;let n=0,g=0;
+ for(const p of o){if(n>=9)break;if(!/[가-힣a-zA-Z0-9ㅋㅎㅠㅜ]/.test(p[0]))continue;const i=N.findIndex((x,i)=>!u.has(i)&&x[0].test(p[0]));
+  if(i>=0){u.add(i);const v=N[i][1];p[1]=v[(d.r+i*7)%v.length];n++}
+  else if(g<4&&p[0].trim().length>4){p[1]=G[(d.r+g*5)%G.length];g++;n++}}
+ return o}
 const seeded=(a,r,n)=>{a=[...a];const o=[];while(n--){r=(r*7919+13)%10007;o.push(a.splice(r%a.length,1)[0])}return o};
-const reason=d=>'배달 지연 사유: '+seeded(D.slice(1),d.r,1)[0];
+const rnd=()=>Math.random()*1e4|0,reason=d=>'배달 지연 사유: '+seeded(D,d,1)[0];
 const live=/\.github\.io$/.test(location.hostname);
 let s={k:'birthday',to:'',b:K.birthday[6][0],f:'',r:Math.random()*9999|0,m:1,own:0},blob=null,prev=false;
 const stamp=(k,x='')=>`<svg ${x} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 124" role="img" aria-label="${K[k][0]} 우표"><path d="M2 2h108v120H2Z" fill="#fff"/><path d="M2 2h108v120H2Z" fill="none" stroke="#cdbfb0" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/><path d="M8 8h96v108H8Z" fill="${K[k][4]}"/><g transform="translate(6 12)">${K[k][5]}</g></svg>`;
@@ -136,25 +150,30 @@ const env=`<path d="M-46 0h92v62h-92Z" fill="#fffdf6"/><path d="M-46 62L-6 28h12
 const hat=`<path d="M4-96l12 14 13-2-7 14" fill="none"/><path d="M22-118q20-20 44-2l-2 6q-20-8-40 4Z" fill="#1c49c9"/><path d="M52-122l26 7-14 4Z" fill="#12309a"/>`;
 function theme(k){const t=K[k],r=document.documentElement.style;r.setProperty('--bg',t[1]);r.setProperty('--hill',t[2]);r.setProperty('--on',t[3]);document.body.classList.toggle('dark',t[3]==='#ffffff')}
 function fit(){const t=$('body');t.style.height='200px';t.style.height=Math.max(200,Math.ceil(t.scrollHeight/40)*40)+'px'}
-function show(){const t=K[s.k];theme(s.k);$('st1').innerHTML=stamp(s.k);
+let ok='',os=[],used='';
+// 방금 본 문장과 편지에 쓴 문장은 빼고 새로 세 개를 고름
+function deal(){const a=K[s.k][6],p=a.filter(x=>!s.b.includes(x)&&!(ok===s.k&&os.includes(x)));os=seeded(p,rnd(),3);ok=s.k}
+function show(){if(ok!==s.k)deal();const t=K[s.k];theme(s.k);$('st1').innerHTML=stamp(s.k);
  $('ks').innerHTML=Object.keys(K).map(k=>`<button data-k="${k}" id="k-${k}" aria-pressed="${k===s.k}">${K[k][0]}</button>`).join('');
- $('open').innerHTML=t[6].map((x,i)=>`<button data-i="${i}" id="o-${i}">${x}</button>`).join('');
+ $('open').innerHTML=os.map((x,i)=>`<button data-i="${i}" id="o-${i}">${x}</button>`).join('');
  for(const [i,v] of [['to',s.to],['body',s.b],['from',s.f]])if($(i).value!==v)$(i).value=v;
  notes();$('pso').setAttribute('aria-pressed',!s.m);$('n').textContent=`${s.b.length} / 400자`;fit()}
 function notes(){const p=parts(s).filter(x=>x[1]),u=document.createElement('ul');for(const [q,n] of p){const l=document.createElement('li'),a=document.createElement('q'),b=document.createElement('span');a.textContent=q_(q);b.className='red';b.textContent=' '+n;l.append(a,b);u.append(l)}$('ps1').replaceChildren(u);$('ps1').hidden=!p.length}
 const q_=t=>{t=t.trim();return t.length>16?t.slice(0,15)+'…':t};
-$('ks').onclick=e=>{const k=e.target.dataset.k;if(!k)return;s.k=k;if(!s.own)s.b=K[k][6][0];show();$('k-'+k).focus()};
-$('open').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;const t=K[s.k][6][i];s.b=(s.own&&s.b.trim()?t+'\n'+s.b:t).slice(0,400);show();$('o-'+i).focus()};
+$('ks').onclick=e=>{const k=e.target.dataset.k;if(!k)return;s.k=k;if(!s.own){s.b=pick(K[k][6]);used=s.b}show();$('k-'+k).focus()};
+$('open').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;const t=os[i];
+ s.b=(!s.own||!s.b.trim()?t:used&&s.b.startsWith(used)?t+s.b.slice(used.length):t+'\n'+s.b).slice(0,400);used=t;deal();show();$('o-'+i).focus()};
+$('opn').onclick=()=>{deal();show()};
 $('body').oninput=e=>{s.b=e.target.value;s.own=s.b.trim()?1:0;notes();$('n').textContent=`${s.b.length} / 400자`;fit()};
 $('to').oninput=e=>s.to=e.target.value;$('from').oninput=e=>s.f=e.target.value;
-$('psn').onclick=()=>{s.r=(s.r+1+2*(Math.random()*4000|0))%9998;s.m=1;show()};
+$('psn').onclick=()=>{const o=$('ps1').textContent;s.m=1;for(let i=0;i<20;i++){s.r=rnd()%9999;notes();if($('ps1').textContent!==o)break}show()};
 $('pso').onclick=()=>{s.m=s.m?0:1;show()};
 // 받는 화면
 let cur=null,step=0;
 function read(d,pv){prev=pv;cur=d;step=0;$('ask').hidden=true;theme(d.k);$('write').hidden=true;$('read').hidden=false;$('bar').hidden=!pv;$('got').hidden=true;$('reply').hidden=true;$('scene').hidden=false;
  $('hd').textContent=(d.to?d.to+'에게':'당신에게')+' 편지가 왔어요';
  $('scene').innerHTML=`<svg viewBox="0 0 620 420" aria-hidden="true"><path d="M0 330Q150 270 330 322T620 300V420H0Z" fill="var(--hill)"/><g transform="translate(262 352) scale(2.15)">${dove(hat)}</g><g transform="translate(440 150) scale(1.75)"><g id="env">${env}</g></g><text x="310" y="402" text-anchor="middle" font-family="Jua,sans-serif" font-size="27" fill="${K[d.k][3]}">눌러서 봉투 열기</text></svg>`;
- $('st2').innerHTML=stamp(d.k);$('rto').textContent=(d.to||'당신')+'에게';$('rb').replaceChildren(...parts(d).flatMap(([t,n])=>{if(!n)return [t];const e=document.createElement('span');e.className='red';e.textContent='↳ '+n;return [t.trimEnd(),e]}));$('rfr').textContent=(d.f||'누군가')+' 씀';$('r1').textContent='수신: '+(d.to||'당신')+' 귀하';$('r2').replaceChildren(...[D[0],...seeded(D.slice(1),d.r,3)].map(t=>{const l=document.createElement('li');l.textContent=t;return l}));$('r3').textContent='붙임  '+X[d.r%X.length]+'  끝.';$('rep').hidden=!d.m;scrollTo(0,0)}
+ $('st2').innerHTML=stamp(d.k);$('rto').textContent=(d.to||'당신')+'에게';$('rb').replaceChildren(...parts(d).flatMap(([t,n],i,a)=>{if(!n)return t==='\n'&&a[i-1]?.[1]?[]:[t];const e=document.createElement('span');e.className='red';e.textContent='↳ '+n;return [t.trimEnd(),e]}));$('rfr').textContent=(d.f||'누군가')+' 씀';$('rt').textContent='제목: '+pick(T);$('ry').textContent=pick(Y);$('r1').textContent='수신: '+(d.to||'당신')+' 귀하';$('r2').replaceChildren(...[pick(D0),...seeded(D,rnd(),3)].map(t=>{const l=document.createElement('li');l.textContent=t;return l}));$('r3').textContent='붙임  '+pick(X)+'  끝.';$('rep').hidden=!d.m;scrollTo(0,0)}
 // 본인 확인: 어떤 답을 골라도 통과함
 const Q=[
  [d=>`잠깐. 본인 확인이 있겠습니다. 귀하는 ${d.to||'당신'} 본인이 맞습니까?`,['맞습니다','아마도요']],
@@ -179,9 +198,9 @@ $('pv').onclick=()=>{$('dlg').close();read(s,true)};$('x').onclick=()=>$('dlg').
 const load=async v=>{const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(v);await i.decode();return i};
 $('im').onclick=async()=>{try{
  if(!$('img').hidden&&blob){await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);$('dm').textContent='이미지를 복사했어요. 카톡 창에 붙여넣으면 됩니다.';return}
- const F='"Nanum Pen Script",Jua,cursive',t=K[s.k],pt=parts(s),all=s.to+s.b+s.f+pt.map(p=>p[1]).join('')+reason(s)+'에게당신누군가씀↳';await document.fonts.load('54px "Nanum Pen Script"',all);
+ const F='"Nanum Pen Script",Jua,cursive',t=K[s.k],pt=parts(s),why=reason(rnd()),all=s.to+s.b+s.f+pt.map(p=>p[1]).join('')+why+'에게당신누군가씀↳';await document.fonts.load('54px "Nanum Pen Script"',all);
  const c=document.createElement('canvas'),x=c.getContext('2d'),wrap=(v,w)=>v.split('\n').flatMap(l=>{const o=[];let q='';for(const ch of l){if(q&&x.measureText(q+ch).width>w){const j=q.lastIndexOf(' ');if(j>q.length*.5&&ch!==' '){o.push(q.slice(0,j));q=q.slice(j+1)+ch}else{o.push(q);q=ch.trim()}}else q+=ch}o.push(q);return o});
- x.font='54px '+F;const A=[];let buf='';const flush=()=>{if(buf)A.push(...wrap(buf.replace(/\n$/,''),760).map(t=>[t,0]));buf=''};for(const [t,n] of pt){buf+=t;if(n){flush();A.push(...wrap('↳ '+n,760).map(t=>[t,1]))}else if(t==='\n'&&buf==='\n'&&A.at(-1)?.[1])buf=''}flush();x.font='42px '+F;const P=s.m?wrap(reason(s),760):[],rows=Math.max(5,A.length),H=300+rows*80+110+(P.length?40+P.length*54:0);
+ x.font='54px '+F;const A=[];let buf='';const flush=()=>{if(buf)A.push(...wrap(buf.replace(/\n$/,''),760).map(t=>[t,0]));buf=''};for(const [t,n] of pt){buf+=t;if(n){flush();A.push(...wrap('↳ '+n,760).map(t=>[t,1]))}else if(t==='\n'&&buf==='\n'&&A.at(-1)?.[1])buf=''}flush();x.font='42px '+F;const P=s.m?wrap(why,760):[],rows=Math.max(5,A.length),H=300+rows*80+110+(P.length?40+P.length*54:0);
  c.width=1080;c.height=H+330;x.fillStyle=t[1];x.fillRect(0,0,1080,c.height);x.fillStyle=t[2];x.beginPath();x.moveTo(0,H+190);x.quadraticCurveTo(540,H+90,1080,H+190);x.lineTo(1080,c.height);x.lineTo(0,c.height);x.fill();
  x.fillRect(96,86,920,H);x.fillStyle='#fffdf6';x.fillRect(76,66,920,H);x.drawImage(await load(stamp(s.k,'width="336" height="372"')),794,96,168,186);
  x.fillStyle='#2a0d1c';x.font='58px '+F;x.fillText((s.to||'당신')+'에게',156,240);x.font='54px '+F;
