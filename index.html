@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>비둘기 편지</title>
+<meta name="claude:search" content="편지를 써서 비둘기에게 맡기는 한국어 편지 사이트. 생일, 새해, 고마움, 사과, 응원 등 종류를 고르고 편지지에 바로 쓰면, 받는 사람은 비둘기의 엄숙한 본인 확인을 거쳐 봉투를 연다. 비둘기가 빨간 펜으로 참견을 달고 배달 경위서를 붙이는 유머 페이지. 온라인 편지지, 축하 카드, 전자 카드.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="비둘기가 편지를 물고 왔습니다.">
+<meta property="og:title" content="비둘기 편지"><meta property="og:description" content="비둘기가 편지를 물고 왔습니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Pen+Script&family=Nanum+Myeongjo:wght@400;700;800&family=Gothic+A1:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#ff9dc0;--hill:#f26a9a;--ink:#2a0d1c;--on:#2a0d1c;--red:#d8203a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--on);color-scheme:light;font:16px/1.55 "Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip;transition:background .4s}
+#write,#read{max-width:1160px;margin:auto;padding:28px max(4vw,16px) 48px}
+#write{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(28px,5vw,64px);align-items:start}
+header{grid-column:1/-1}
+h1{font:400 clamp(36px,6vw,50px)/1.05 Jua,"Gothic A1",sans-serif;margin:0 0 6px}
+header p{margin:0}
+h2{font:400 21px/1.3 Jua,"Gothic A1",sans-serif;margin:0 0 10px}
+.paper{position:relative;background:#fffdf6;color:var(--ink);padding:30px clamp(20px,5vw,48px) 26px;border-radius:3px;box-shadow:10px 12px 0 var(--hill);font:27px/40px "Nanum Pen Script",Jua,cursive}
+.paper .stamp{position:absolute;right:clamp(14px,3vw,28px);top:20px;width:88px;transform:rotate(4deg)}
+.to,.from{display:flex;align-items:center;gap:8px;height:44px}
+.to{margin:22px 104px 22px 0}.from{justify-content:flex-end;margin-top:14px}
+.paper input,.paper textarea{border:0;border-radius:0;background:none;color:inherit;font:inherit;padding:0;outline-offset:4px}
+.to input{flex:1;height:44px;border-bottom:2px dashed #cdbfb0}.from input{width:min(190px,60%);height:44px;border-bottom:2px dashed #cdbfb0}
+.lines{background:repeating-linear-gradient(#0000 0 38px,#e6d9ca 38px 40px);min-height:200px;white-space:pre-wrap;margin:0}
+textarea.lines{display:block;width:100%;height:200px;resize:none;overflow:hidden;background-attachment:local}
+.paper ::placeholder{color:#8d7c74;opacity:1}
+.ps{border-top:2px solid #e6d9ca;margin:16px 0 0;padding-top:12px;font-size:23px;line-height:30px;color:#4e5a75}
+.ps ul{list-style:none;margin:0;padding:0}.ps li{margin-bottom:8px}.ps q{color:var(--ink)}.red{color:#d8203a}
+#rb .red{display:block;transform:rotate(-.6deg);transform-origin:0 50%}
+#ask{width:min(560px,100%);background:#fffdf6;color:var(--ink);border-radius:6px;padding:22px;font-family:"Nanum Myeongjo",serif}
+#ask p{font-size:20px;font-weight:700;margin:0 0 16px;min-height:3em}#ask .row{justify-content:center}#ask button{background:var(--ink);color:#fff;border-radius:6px;flex:1 1 140px;min-height:52px}
+#rep{background:#fff;color:#15171c;margin-top:34px;padding:30px clamp(20px,5vw,48px);font:16px/1.75 "Nanum Myeongjo",serif;box-shadow:10px 12px 0 var(--hill)}
+#rep h2{font:800 27px/1.2 "Nanum Myeongjo",serif;text-align:center;border-bottom:2px solid;padding-bottom:16px;margin:0 0 18px}#rep p{margin:0 0 6px}#rep ol{padding-left:1.4em;margin:14px 0}#rep li{margin-bottom:6px}
+.sig{display:flex;justify-content:center;align-items:center;gap:4px;font-size:23px;font-weight:800;margin-top:22px}.sig svg{width:58px;margin-left:-8px;transform:rotate(-8deg)}
+#n{font-size:14px;margin:18px 0 0}
+button{font:600 16px/1.3 "Gothic A1",sans-serif;min-height:44px;padding:10px 16px;border:0;border-radius:22px;cursor:pointer;background:#fff;color:var(--ink)}
+button:hover{background:#ffeef4}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.dark :focus-visible{outline-color:#fff}.dark .paper :focus-visible{outline-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+aside section{margin-bottom:26px}
+#open button{border-radius:12px;text-align:left;font-weight:400;width:100%}
+.big{width:100%;min-height:64px;border-radius:14px;background:var(--red);color:#fff;font:400 25px/1.2 Jua,"Gothic A1",sans-serif}
+.big:hover{background:#b3142b}
+#pg{display:block;width:min(230px,60%);margin:0 auto -6px}
+dialog{border:0;border-radius:16px;padding:22px;width:min(480px,calc(100vw - 32px));max-height:calc(100dvh - 32px);background:#fff;color:var(--ink)}
+dialog::backdrop{background:#1a0a14b8}
+dialog p{margin:0 0 14px}dialog .row button{flex:1 1 150px;background:#f1e9ec}dialog .big{margin-bottom:10px}
+dialog img{display:block;max-width:100%;max-height:56dvh;margin:0 auto 14px}
+#read{text-align:center;display:grid;justify-items:center;gap:18px}
+#scene{width:min(620px,100%);background:none;padding:0;border-radius:20px}#scene:hover{background:none}
+#scene svg{display:block;width:100%}
+#env{transform-box:fill-box;transform-origin:50% 0;animation:sw 1.6s infinite alternate ease-in-out}
+@keyframes sw{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+#got{width:min(660px,100%);text-align:left;animation:up .7s cubic-bezier(.2,1.3,.5,1)}
+@keyframes up{from{transform:translateY(120px) scale(.8);opacity:0}}
+#got .to,#got .from{height:auto}
+#bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+#bar p{margin:0}
+@media(max-width:720px){#write{grid-template-columns:minmax(0,1fr)}aside{display:contents}#kinds{order:1}#sheet{order:2}#more{order:3}aside section{margin:0}#more section{margin-bottom:26px}.paper{box-shadow:6px 7px 0 var(--hill)}}
+@media(prefers-reduced-motion:reduce){#env,#got{animation:none}body{transition:none}}
+</style></head><body>
+<main id="write" hidden>
+<header><h1>비둘기 편지</h1><p>편지를 써서 맡기면 비둘기가 엄중히 검토한 뒤 물고 갑니다. 검토는 부탁한 적 없습니다.</p></header>
+<div id="sheet"><div class="paper"><div class="stamp" id="st1"></div>
+<div class="to"><input id="to" maxlength="12" placeholder="받는 사람" aria-label="받는 사람" autocomplete="off"><span>에게</span></div>
+<textarea id="body" class="lines" maxlength="400" aria-label="편지 내용" placeholder="여기에 쓰면 됩니다"></textarea>
+<div class="from"><input id="from" maxlength="12" placeholder="보내는 사람" aria-label="보내는 사람" autocomplete="off"><span>씀</span></div>
+<div class="ps" id="ps1"></div></div><p id="n"></p></div>
+<aside>
+<section id="kinds"><h2>어떤 편지인가요?</h2><div class="row" id="ks"></div></section>
+<div id="more"><section><h2>첫 문장 빌리기</h2><div class="row" id="open"></div></section>
+<section><h2>비둘기의 참견</h2><div class="row"><button id="psn">다시 검토 받기</button><button id="pso" aria-pressed="false">참견 빼기</button></div></section>
+<svg id="pg" viewBox="-95 -130 210 134" aria-hidden="true"></svg>
+<button class="big" id="send">비둘기에게 맡기기</button></div>
+</aside>
+</main>
+<main id="read" hidden>
+<div id="bar" hidden><p>받는 사람에게는 이렇게 보여요.</p><button id="back">돌아가서 고치기</button></div>
+<h1 id="hd"></h1>
+<button id="scene" aria-label="편지 열기"></button>
+<div id="ask" hidden><p id="aq" aria-live="polite"></p><div class="row" id="ab"></div></div>
+<div id="got" hidden><div class="paper"><div class="stamp" id="st2"></div><div class="to"><span id="rto"></span></div><p class="lines" id="rb"></p><div class="from"><span id="rfr"></span></div></div>
+<article id="rep"><h2>편지 배달 경위서</h2><p id="r1"></p><p>제목: 편지 배달이 늦어진 사유에 관한 건</p><ol id="r2"></ol><p>위 내용은 사실과 다름이 거의 없음을 확인합니다.</p><p id="r3"></p><div class="sig">배달원 구구<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="none" stroke="#d8203a" stroke-width="4"/><path d="M30 46V30M30 34L17 20M30 34L43 20M30 34V13" stroke="#d8203a" stroke-width="6" stroke-linecap="round"/></svg></div></article></div>
+<button id="reply" hidden>나도 편지 쓰기</button>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">비둘기가 편지를 받았어요</h2><p id="dm" role="status"></p>
+<button class="big" id="ln">편지 링크 복사</button><img id="img" alt="편지 이미지" hidden>
+<div class="row"><button id="pv">받는 화면 미리 보기</button><button id="im">편지를 이미지로</button><button id="x">닫기</button></div></dialog>
+<script>{
+const $=i=>document.getElementById(i),pick=a=>a[Math.random()*a.length|0];
+const tag=t=>`<path d="${t}"/>`;
+// 종류: 이름, 바탕, 언덕, 바탕 위 글자, 우표 바탕, 우표 그림(0~100), 첫 문장들
+const K={
+birthday:['생일','#ff9dc0','#f26a9a','#2a0d1c','#ffe262',`<path d="M18 58h64v28H18Z" fill="#fff"/><path d="M18 58h64v10q-8 9-16 0-8 9-16 0-8 9-16 0-8 9-16 0Z" fill="#d8203a"/><path d="M34 40v18M50 36v22M66 40v18" stroke="#1c49c9" stroke-width="6"/><path d="M34 26q7 9 0 13-7-4 0-13ZM50 22q7 9 0 13-7-4 0-13ZM66 26q7 9 0 13-7-4 0-13Z" fill="#ff7a1c"/>`,['생일 축하해! 케이크는 네가 사는 거지?','태어나느라 고생 많았어. 그 뒤로도 쭉 잘하고 있어.','오늘은 네가 무슨 말을 해도 다 맞는 날이야.']],
+newyear:['새해','#e8412f','#b3241d','#ffffff','#ffd9c4',`<circle cx="50" cy="56" r="25" fill="#e0301e"/><path d="M50 12v12M20 26l9 9M80 26l-9 9M8 56h11M81 56h11" stroke="#e0301e" stroke-width="6" stroke-linecap="round"/><path d="M8 62q21-12 42 0t42 0v30H8Z" fill="#1c49c9"/><path d="M14 76q12-7 24 0t24 0 24 0" fill="none" stroke="#fff" stroke-width="4"/>`,['새해 복 많이 받아. 남으면 나도 좀 줘.','작년에도 살아남느라 수고했어. 올해도 같이 버티자.','올해 목표는 작년 목표를 다시 쓰는 거야. 너는?']],
+thanks:['고마워','#ffd02e','#f0a400','#2a0d1c','#d9f2ff',`<path d="M50 54v38M50 80q-20 0-22-16 18 0 22 16" stroke="#1f8a4c" stroke-width="6" fill="#1f8a4c"/><g fill="#ff5f8f"><circle cx="50" cy="22" r="13"/><circle cx="69" cy="36" r="13"/><circle cx="62" cy="57" r="13"/><circle cx="38" cy="57" r="13"/><circle cx="31" cy="36" r="13"/></g><circle cx="50" cy="41" r="11" fill="#ffd02e"/>`,['고마워. 말로 하면 쑥스러워서 비둘기 시켰어.','그때 도와준 거 아직도 기억해. 이자는 못 줘.','네 덕분에 살았어. 과장 조금 보태서.']],
+sorry:['미안해','#a5d65a','#6ea82c','#1c2a0d','#fff3c9',`<path d="M50 34C34 20 14 32 16 56c2 24 20 38 34 30 14 8 32-6 34-30 2-24-18-36-34-22Z" fill="#d8203a"/><path d="M70 32c14 6 16 20 14 30-3 20-16 30-28 27 20-10 24-36 14-57Z" fill="#a90d20"/><path d="M50 36q-2-14 6-24" stroke="#6b3a1c" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M56 22q16-14 28-4-12 14-28 4Z" fill="#1f8a4c"/><path d="M28 46q3-7 9-8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>`,['미안해. 우표에 사과도 붙였어.','내가 잘못했어. 비둘기도 그렇게 생각한대.','생각해 보니까 내가 심했어. 생각하는 데 좀 오래 걸렸어.']],
+miss:['보고 싶어','#2b2a72','#17164a','#ffffff','#17164a',`<path d="M60 14a38 38 0 1 0 26 58A34 34 0 0 1 60 14Z" fill="#ffe08a"/><circle cx="74" cy="30" r="3.5" fill="#fff"/><circle cx="86" cy="50" r="2.5" fill="#fff"/><circle cx="20" cy="18" r="2.5" fill="#fff"/><path d="M36 54q5 6 11 1" stroke="#a8741a" stroke-width="4" fill="none" stroke-linecap="round"/>`,['보고 싶어. 별일은 없고 그냥 그렇다고.','너 없으니까 메뉴를 나 혼자 골라야 해.','잘 지내? 나는 네 생각하면서 라면 먹었어.']],
+cheer:['응원해','#ff8a2b','#d95d00','#2a0d1c','#fff',`<path d="M20 42h20l36-22v56L40 58H20Z" fill="#1c49c9"/><path d="M40 42l36-22v56L40 58Z" fill="#3f74ff"/><path d="M26 58h14l5 26H31Z" fill="#12309a"/><path d="M84 34l8-6M86 48h9M84 62l8 6" stroke="#d8203a" stroke-width="5" stroke-linecap="round"/>`,['너라면 할 수 있어. 안 되면 밥 사 줄게.','잘하고 있어. 안 보이지만 잘하고 있을 거야.','떨리면 비둘기를 생각해. 걔는 아무 생각이 없어.']],
+just:['그냥','#7fd0f5','#3f9fd0','#0d1c2a','#fff3c9',`<path d="M26 74a17 17 0 0 1 2-34 24 24 0 0 1 45-3 19 19 0 0 1 3 37Z" fill="#7fd0f5"/><circle cx="42" cy="54" r="3.5" fill="#0d1c2a"/><circle cx="60" cy="54" r="3.5" fill="#0d1c2a"/><path d="M47 63h8" stroke="#0d1c2a" stroke-width="4" stroke-linecap="round"/>`,['그냥 써 봤어. 용건은 없어.','뭐 해? 답장은 비둘기 편에 부탁해.','심심해서 편지를 썼어. 너도 심심해져라.']]};
+// 비둘기의 참견: 문장에 낱말이 있으면 그 문장 뒤에 붙음
+const N=[
+[/미안|잘못|사과|죄송/,['조사 결과 말한 것보다 덜 미안해함. 식빵 동봉 시 재심사 가능.','사과의 당도 11브릭스. 진심으로 인정함.']],
+[/비둘기/,['본인 언급 확인. 사전 동의 없었음.','초상권 사용료는 옥수수 세 알로 갈음함.']],
+[/사 ?(줄|갈|올)|쏠게|살게|갚|이자/,['구두 약속도 약속임. 비둘기 셋이 들었음.','녹취 완료. 도망가도 하늘에서 다 보임.']],
+[/먹|밥|케이크|치킨|라면|푸딩|과자|빵|커피|고기|메뉴|떡/,['음식 언급 확인. 배달원 몫이 누락되었음.','이 대목에서 배달원의 배에서 소리가 났음. 편지와 무관함.']],
+[/사랑|좋아/,['작성 당시 심장 박동 측정함. 이륙 직전 비둘기와 동일.','얼굴이 붉어진 것을 목격함. 본인은 더워서라고 진술.']],
+[/보고 ?싶|그리|생각/,['그리움의 무게 41그램. 규정 초과로 날개를 더 저었음.','생각한 시간은 총 9초로 확인됨. 비둘기 기준으로는 긴 편.']],
+[/고마|고맙|감사|덕분/,['감사 1건 정식 접수됨. 환불 불가.','고마움의 근거 서류를 요청했으나 "아 몰라"라고 답변함.']],
+[/생일|축하|태어/,['축하의 크기를 재 보니 가로 3미터였음. 접어서 왔음.','태어난 사실을 대장에서 확인함. 축하 요건 충족.']],
+[/새해|올해|작년|목표|복 /,['작년 목표와 글자까지 일치함. 재활용으로 분류.','복의 수량이 기재되지 않음. 일단 한 봉지로 처리.']],
+[/할 수 있|잘하|잘할|힘내|파이팅|화이팅|응원|떨리/,['근거를 요청했으나 "그냥 느낌"이라고 답변함.','응원 소리가 커서 참새 두 마리가 이사를 갔음.']],
+[/ㅋ|ㅎㅎ/,['ㅋ의 개수를 확인함. 실제로는 웃지 않았음.','작성 당시 무표정이었음을 창문으로 확인함.']],
+[/ㅠ|ㅜ|눈물|울었|슬[프퍼]/,['눈물 자국을 검사한 결과 보리차로 판명됨.','휴지 사용량 0장. 눈물은 비유로 처리함.']],
+[/내일|다음|나중|언제|조만간/,['정확한 날짜를 물었으나 시선을 피함.','"나중"은 비둘기 달력에 없는 날짜임.']],
+[/진짜|정말|너무|완전|제일/,['과장이 의심되어 저울에 달아 보니 절반이었음.','강조를 위해 책상을 쳤음. 본인 손만 아팠음.']]];
+const G=['맞춤법은 맞으나 마음이 조금 삐뚤어짐.','세 번 읽었으나 이해한 척하고 넘어감.','작성자가 이 대목에서 7분간 멍하니 있었음.','이 문장을 읽다가 깃털이 하나 빠졌음. 청구 예정.'];
+const D=['편지를 받은 즉시 출발하였습니다. 낮잠 두 시간은 준비 과정에 포함됩니다.','신호등이 빨간불이어서 멈추었습니다. 하늘에 있었지만 준법정신 때문입니다.','공원에서 할머니 한 분을 만나 업무 협의를 하였습니다. 안건은 옥수수였습니다.','까치와 길을 두고 시비가 붙었습니다. 말로 이겼으나 몸으로는 졌습니다.','전깃줄에서 잠시 쉬었습니다. 잠시는 해가 두 번 지는 동안을 말합니다.','고양이를 만나 작전상 후퇴하였습니다. 후퇴 거리는 4킬로미터입니다.','주소를 잃어버려 창문마다 들여다보았습니다. 여러분의 저녁 메뉴를 다 알게 되었습니다.','걸어서 왔습니다. 날 수 있다는 사실을 도착 후에 기억하였습니다.','편지를 떨어뜨렸으나 3초 안에 주웠으므로 깨끗합니다.'];
+const X=['식빵 부스러기 1점(먹음).','깃털 1점. 돌려주시기 바랍니다.','까치의 사과문(위조).','옥수수 영수증 1부.'];
+const cutS=t=>t.match(/[^.!?~\n]+[.!?~]*[ ]*|\n|[.!?~]+/g)||[];
+// 편지를 [문장, 참견] 조각으로 나눔
+function parts(d){const o=cutS(d.b).map(t=>[t,'']);if(!d.m)return o;const u=new Set;let n=0;
+ for(const p of o){if(n>=4)break;if(!p[0].trim())continue;const i=N.findIndex((x,i)=>!u.has(i)&&x[0].test(p[0]));if(i>=0){u.add(i);p[1]=N[i][1][(d.r+i)%2];n++}}
+ if(!n){const p=o.filter(p=>p[0].trim().length>1).pop();if(p)p[1]=G[d.r%G.length]}return o}
+const seeded=(a,r,n)=>{a=[...a];const o=[];while(n--){r=(r*7919+13)%10007;o.push(a.splice(r%a.length,1)[0])}return o};
+const reason=d=>'배달 지연 사유: '+seeded(D.slice(1),d.r,1)[0];
+const live=/\.github\.io$/.test(location.hostname);
+let s={k:'birthday',to:'',b:K.birthday[6][0],f:'',r:Math.random()*9999|0,m:1,own:0},blob=null,prev=false;
+const stamp=(k,x='')=>`<svg ${x} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 124" role="img" aria-label="${K[k][0]} 우표"><path d="M2 2h108v120H2Z" fill="#fff"/><path d="M2 2h108v120H2Z" fill="none" stroke="#cdbfb0" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/><path d="M8 8h96v108H8Z" fill="${K[k][4]}"/><g transform="translate(6 12)">${K[k][5]}</g></svg>`;
+const dove=(x='')=>`<path d="M-6-16v14h14M14-16v14h14" fill="none" stroke="#f0647e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-78-34L-40-62C-20-86 10-78 22-104c6-22 44-22 44 6 0 40-12 84-52 84-34 0-52-10-92-20Z" fill="#8f9bb4"/><path d="M20-92q20 14 45 2-2 14-6 26-24 8-44-12Z" fill="#3fae8c"/><path d="M-50-46q30-24 62-8-14 30-62 8Z" fill="#5f6c88"/><circle cx="50" cy="-104" r="6" fill="#fff"/><circle cx="51" cy="-104" r="3.4" fill="#2a0d1c"/><path d="M64-104l18 7-17 6Z" fill="#ffb400"/>${x}`;
+const env=`<path d="M-46 0h92v62h-92Z" fill="#fffdf6"/><path d="M-46 62L-6 28h12l40 34Z" fill="#efe2d0"/><path d="M-46 0L0 36 46 0Z" fill="#f7ecdc" stroke="#dccab4" stroke-width="2"/><circle cy="33" r="10" fill="#d8203a"/>`;
+const hat=`<path d="M4-96l12 14 13-2-7 14" fill="none"/><path d="M22-118q20-20 44-2l-2 6q-20-8-40 4Z" fill="#1c49c9"/><path d="M52-122l26 7-14 4Z" fill="#12309a"/>`;
+function theme(k){const t=K[k],r=document.documentElement.style;r.setProperty('--bg',t[1]);r.setProperty('--hill',t[2]);r.setProperty('--on',t[3]);document.body.classList.toggle('dark',t[3]==='#ffffff')}
+function fit(){const t=$('body');t.style.height='200px';t.style.height=Math.max(200,Math.ceil(t.scrollHeight/40)*40)+'px'}
+function show(){const t=K[s.k];theme(s.k);$('st1').innerHTML=stamp(s.k);
+ $('ks').innerHTML=Object.keys(K).map(k=>`<button data-k="${k}" id="k-${k}" aria-pressed="${k===s.k}">${K[k][0]}</button>`).join('');
+ $('open').innerHTML=t[6].map((x,i)=>`<button data-i="${i}" id="o-${i}">${x}</button>`).join('');
+ for(const [i,v] of [['to',s.to],['body',s.b],['from',s.f]])if($(i).value!==v)$(i).value=v;
+ notes();$('pso').setAttribute('aria-pressed',!s.m);$('n').textContent=`${s.b.length} / 400자`;fit()}
+function notes(){const p=parts(s).filter(x=>x[1]),u=document.createElement('ul');for(const [q,n] of p){const l=document.createElement('li'),a=document.createElement('q'),b=document.createElement('span');a.textContent=q_(q);b.className='red';b.textContent=' '+n;l.append(a,b);u.append(l)}$('ps1').replaceChildren(u);$('ps1').hidden=!p.length}
+const q_=t=>{t=t.trim();return t.length>16?t.slice(0,15)+'…':t};
+$('ks').onclick=e=>{const k=e.target.dataset.k;if(!k)return;s.k=k;if(!s.own)s.b=K[k][6][0];show();$('k-'+k).focus()};
+$('open').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;const t=K[s.k][6][i];s.b=(s.own&&s.b.trim()?t+'\n'+s.b:t).slice(0,400);show();$('o-'+i).focus()};
+$('body').oninput=e=>{s.b=e.target.value;s.own=s.b.trim()?1:0;notes();$('n').textContent=`${s.b.length} / 400자`;fit()};
+$('to').oninput=e=>s.to=e.target.value;$('from').oninput=e=>s.f=e.target.value;
+$('psn').onclick=()=>{s.r=(s.r+1+2*(Math.random()*4000|0))%9998;s.m=1;show()};
+$('pso').onclick=()=>{s.m=s.m?0:1;show()};
+// 받는 화면
+let cur=null,step=0;
+function read(d,pv){prev=pv;cur=d;step=0;$('ask').hidden=true;theme(d.k);$('write').hidden=true;$('read').hidden=false;$('bar').hidden=!pv;$('got').hidden=true;$('reply').hidden=true;$('scene').hidden=false;
+ $('hd').textContent=(d.to?d.to+'에게':'당신에게')+' 편지가 왔어요';
+ $('scene').innerHTML=`<svg viewBox="0 0 620 420" aria-hidden="true"><path d="M0 330Q150 270 330 322T620 300V420H0Z" fill="var(--hill)"/><g transform="translate(262 352) scale(2.15)">${dove(hat)}</g><g transform="translate(440 150) scale(1.75)"><g id="env">${env}</g></g><text x="310" y="402" text-anchor="middle" font-family="Jua,sans-serif" font-size="27" fill="${K[d.k][3]}">눌러서 봉투 열기</text></svg>`;
+ $('st2').innerHTML=stamp(d.k);$('rto').textContent=(d.to||'당신')+'에게';$('rb').replaceChildren(...parts(d).flatMap(([t,n])=>{if(!n)return [t];const e=document.createElement('span');e.className='red';e.textContent='↳ '+n;return [t.trimEnd(),e]}));$('rfr').textContent=(d.f||'누군가')+' 씀';$('r1').textContent='수신: '+(d.to||'당신')+' 귀하';$('r2').replaceChildren(...[D[0],...seeded(D.slice(1),d.r,3)].map(t=>{const l=document.createElement('li');l.textContent=t;return l}));$('r3').textContent='붙임  '+X[d.r%X.length]+'  끝.';$('rep').hidden=!d.m;scrollTo(0,0)}
+// 본인 확인: 어떤 답을 골라도 통과함
+const Q=[
+ [d=>`잠깐. 본인 확인이 있겠습니다. 귀하는 ${d.to||'당신'} 본인이 맞습니까?`,['맞습니다','아마도요']],
+ [(d,a)=>(a?'솔직하시군요. 의심스럽지만 넘어가겠습니다.':'눈빛이 흔들렸지만 넘어가겠습니다.')+' 현재 빵을 소지하고 계십니까?',['네','아니요']],
+ [(d,a)=>(a?'유감입니다. 상부에 보고하겠습니다.':'냄새가 안 나는데요. 허위 진술로 기록하겠습니다.')+' 편지를 읽다 웃거나 울어도 비둘기는 책임지지 않습니다.',['동의합니다','구구']]];
+function ask(a){if(step===Q.length||!cur.m){$('ask').hidden=true;$('scene').hidden=true;$('got').hidden=false;$('reply').hidden=prev;$('hd').scrollIntoView();return}
+ const [t,b]=Q[step++];$('ask').hidden=false;$('aq').textContent=t(cur,a);$('ab').replaceChildren(...b.map((x,i)=>{const e=document.createElement('button');e.textContent=x;e.onclick=()=>ask(i);return e}));$('ask').scrollIntoView({block:'nearest'})}
+$('scene').onclick=()=>{if($('ask').hidden)ask(0)};
+function write(){$('read').hidden=true;$('write').hidden=false;show();scrollTo(0,0)}
+$('back').onclick=write;
+$('reply').onclick=()=>{history.replaceState(null,'',location.pathname);write()};
+// 링크: 편지 내용을 압축해서 주소의 # 뒤에 담음 (서버에 저장하지 않음)
+const pipe=async(u,S)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(S)).arrayBuffer());
+async function pack(d){const u=await pipe(new TextEncoder().encode(JSON.stringify([d.k,d.to,d.b,d.f,d.r,d.m])),new CompressionStream('deflate-raw'));return 'p'+btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'')+'z'}
+async function unpack(h){const b=atob(h.slice(1,-1).replace(/-/g,'+').replace(/_/g,'/')),a=JSON.parse(new TextDecoder().decode(await pipe(Uint8Array.from(b,c=>c.charCodeAt(0)),new DecompressionStream('deflate-raw'))));
+ if(!Object.hasOwn(K,a[0]))throw 0;const c=(x,n)=>String(x??'').slice(0,n);return{k:a[0],to:c(a[1],12),b:c(a[2],400),f:c(a[3],12),r:Number.isInteger(a[4])?Math.abs(a[4])%9999:0,m:a[5]?1:0}}
+$('send').onclick=()=>{if(!s.b.trim()){$('n').textContent='편지가 비어 있어요. 비둘기가 빈 종이는 안 물고 간대요.';$('body').focus();return}
+ $('img').hidden=true;$('ln').hidden=!live;$('dt').textContent='비둘기가 편지를 받았어요';$('dm').textContent=live?'링크를 카톡 등으로 보내면 받는 사람이 봉투를 열어 볼 수 있어요. 링크를 가진 사람은 누구나 읽을 수 있습니다.':'지금은 맛보기라 링크는 아직 못 만들어요. 받는 화면과 이미지는 볼 수 있어요.';$('dlg').showModal()};
+$('ln').onclick=async()=>{let u='';try{u=location.href.split('#')[0]+'#'+await pack(s);await navigator.clipboard.writeText(u);$('dm').textContent='링크를 복사했어요. 받는 사람에게 붙여넣어 보내세요.'}catch{$('dm').textContent=u?'복사가 막혀 있어요. 이 주소를 직접 복사하세요: '+u:'이 브라우저에서는 링크를 만들 수 없어요. 이미지로 보내 주세요.'}};
+$('pv').onclick=()=>{$('dlg').close();read(s,true)};$('x').onclick=()=>$('dlg').close();
+// 이미지
+const load=async v=>{const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(v);await i.decode();return i};
+$('im').onclick=async()=>{try{
+ if(!$('img').hidden&&blob){await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);$('dm').textContent='이미지를 복사했어요. 카톡 창에 붙여넣으면 됩니다.';return}
+ const F='"Nanum Pen Script",Jua,cursive',t=K[s.k],pt=parts(s),all=s.to+s.b+s.f+pt.map(p=>p[1]).join('')+reason(s)+'에게당신누군가씀↳';await document.fonts.load('54px "Nanum Pen Script"',all);
+ const c=document.createElement('canvas'),x=c.getContext('2d'),wrap=(v,w)=>v.split('\n').flatMap(l=>{const o=[];let q='';for(const ch of l){if(q&&x.measureText(q+ch).width>w){const j=q.lastIndexOf(' ');if(j>q.length*.5&&ch!==' '){o.push(q.slice(0,j));q=q.slice(j+1)+ch}else{o.push(q);q=ch.trim()}}else q+=ch}o.push(q);return o});
+ x.font='54px '+F;const A=[];let buf='';const flush=()=>{if(buf)A.push(...wrap(buf.replace(/\n$/,''),760).map(t=>[t,0]));buf=''};for(const [t,n] of pt){buf+=t;if(n){flush();A.push(...wrap('↳ '+n,760).map(t=>[t,1]))}else if(t==='\n'&&buf==='\n'&&A.at(-1)?.[1])buf=''}flush();x.font='42px '+F;const P=s.m?wrap(reason(s),760):[],rows=Math.max(5,A.length),H=300+rows*80+110+(P.length?40+P.length*54:0);
+ c.width=1080;c.height=H+330;x.fillStyle=t[1];x.fillRect(0,0,1080,c.height);x.fillStyle=t[2];x.beginPath();x.moveTo(0,H+190);x.quadraticCurveTo(540,H+90,1080,H+190);x.lineTo(1080,c.height);x.lineTo(0,c.height);x.fill();
+ x.fillRect(96,86,920,H);x.fillStyle='#fffdf6';x.fillRect(76,66,920,H);x.drawImage(await load(stamp(s.k,'width="336" height="372"')),794,96,168,186);
+ x.fillStyle='#2a0d1c';x.font='58px '+F;x.fillText((s.to||'당신')+'에게',156,240);x.font='54px '+F;
+ for(let i=0;i<rows;i++){const y=370+i*80;x.fillStyle='#e6d9ca';x.fillRect(156,y+16,760,3);x.fillStyle=A[i]?.[1]?'#d8203a':'#2a0d1c';x.fillText(A[i]?.[0]||'',156,y)}
+ let y=370+rows*80+20;x.textAlign='right';x.fillStyle='#2a0d1c';x.fillText((s.f||'누군가')+' 씀',916,y);x.textAlign='left';x.font='42px '+F;x.fillStyle='#4e5a75';P.forEach((p,i)=>x.fillText(p,156,y+80+i*54));
+ x.drawImage(await load(`<svg xmlns="http://www.w3.org/2000/svg" width="420" height="280" viewBox="-95 -135 210 140">${dove(hat)}</svg>`),330,H+44);
+ $('img').src=c.toDataURL('image/png');blob=await new Promise(r=>c.toBlob(r));$('img').hidden=false;$('dm').textContent='그림을 길게 누르거나 오른쪽 클릭해서 저장하세요. 이미지 버튼을 한 번 더 누르면 복사돼요.'
+}catch{$('dm').textContent=$('img').hidden?'이미지를 만들지 못했어요. 한 번 더 눌러 주세요.':'여기서는 복사가 막혀 있어요. 그림을 길게 누르거나 오른쪽 클릭해서 저장하세요.'}};
+$('pg').innerHTML=dove(hat);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({s}));
+async function boot(d){if(d?.s&&Object.hasOwn(K,d.s.k))s=d.s;const h=location.hash.slice(1);if(h.length>20){try{read(await unpack(h),false);return}catch{write();$('n').textContent='편지 링크가 잘렸나 봐요. 보낸 사람에게 링크를 다시 받아 주세요.';return}}write()}
+addEventListener('hashchange',()=>boot());addEventListener('resize',()=>$('write').hidden||fit());
+document.fonts.ready.then(()=>$('write').hidden||fit());
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}</script></body></html>
